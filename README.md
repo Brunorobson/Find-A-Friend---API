@@ -1,46 +1,17 @@
-# Comands
+# Find a Friend API · protótipo inicial
 
-npm init -y
-npm i typescript @types/node tsx tsup -D
-npx tsc --init
-npm i fastify
-npm i dotenv
-npm i zod
-npm i eslint @rocketseat/eslint-config -D
-npm i prisma -D
-npm i @prisma/client
-npx prisma migrate dev //migrate
-npx prisma studio
-npm i vitest vite-tsconfig-paths -D
+Protótipo anterior à implementação do domínio de adoção de animais. O código atual prepara o servidor Fastify, validação de ambiente, registro de cookies e configuração JWT com TypeScript.
 
-# App
-GymPass style app.
+Este repositório preserva a base do estudo. O repositório [findafriend-api](https://github.com/Brunorobson/findafriend-api) reúne a estrutura mais recente do desafio. Para ver os fluxos de academias e check-ins que inspiraram a base, consulte [03-api-solid](https://github.com/Brunorobson/03-api-solid).
 
-## RFs (Requisitos funcionais)
+## Executar localmente
 
-- [x] Deve ser possível se cadastrar;
-- [x] Deve ser possível se autenticar;
-- [x] Deve ser possível obter o perfil de um usuário logado;
-- [x] Deve ser possível obter o número de check-ins realizados pelo usuário logado;
-- [x] Deve ser possível o usuário obter o seu histórico de check-ins;
-- [x] Deve ser possível o usuário buscar academias próximas;
-- [x] Deve ser possível o usuário buscar academias pelo nome;
-- [x] Deve ser possível o usuário realizar check-in em uma academia;
-- [x] Deve ser possível validar o check-in de um usuário;
-- [x] Deve ser possível cadastrar uma academia;
+Use Node.js 22 LTS com npm. Copie o exemplo de ambiente, defina um `JWT_SECRET` local e configure a `DATABASE_URL` conforme a instância PostgreSQL que pretende usar.
 
-## RNs (Regras de negócio)
+```bash
+npm ci
+cp .env-example .env
+npm run start:dev
+```
 
-- [x] O usuário não deve poder se cadastrar com um e-mail duplicado;
-- [x] O usuário não pode fazer 2 check-ins no mesmo dia;
-- [x] O usuário não pode fazer check-in se não estiver perto (100m) da academia;
-- [x] O check-in só pode ser validado até 20 minutos após ser criado;
-- [x] O check-in só pode ser validado por administradores;
-- [x] A academia só pode ser cadastrada por administradores;
-
-## RNFs (Requisitos não-funcionais)
-
-- [x] A senha do usuário precisa estar criptografada;
-- [x] Os dados da aplicação precisam estar persistidos em um banco PostgreSQL;
-- [x] Todas listas de dados precisam estar paginadas com 20 itens por página;
-- [x] O usuário deve ser identificado por um JWT (JSON Web Token);
+O código HTTP está em [src/app.ts](src/app.ts) e as configurações do Prisma e do PostgreSQL podem ser consultadas em [prisma/](prisma/) e [docker-compose.yml](docker-compose.yml).
